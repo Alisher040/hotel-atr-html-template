@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel ATR — статический учебный макет для курса Angular.">
+  <title>Номера — список — Hotel ATR</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components/header.css">
+  <link rel="stylesheet" href="styles/components/footer.css">
+  <link rel="stylesheet" href="styles/components/booking-search.css">
+  <link rel="stylesheet" href="styles/components/room-catalog.css">
+  <link rel="stylesheet" href="styles/components/room-card.css">
+</head>
+<body>
+
+<div class="layout">
+
+<header class="header">
+  <a class="header__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span class="header__accent">ATR</span></a>
+  <nav class="header__navigation" aria-label="Основная навигация">
+    <a class="header__link" href="index.html">Главная</a>
+    <a class="header__link" href="room-grid.html">Номера</a>
+    <a class="header__link" href="location.html">Рядом</a>
+    <a class="header__link" href="event.html">События</a>
+    <a class="header__link" href="team.html">Команда</a>
+    <a class="header__link" href="contact.html">Контакты</a>
+  </nav>
+  <a class="header__contact" href="contact.html">Связаться с нами</a>
+</header>
+
+  <main class="layout__main" id="main">
+    <h1 class="layout__heading">Номера — список</h1>
+<div class="layout__section">
+
+<form class="booking-search" aria-label="Поиск свободных номеров">
+  <label class="booking-search__field">Заезд<input class="booking-search__input" type="date" name="arrival" value="2026-12-10"></label>
+  <label class="booking-search__field">Выезд<input class="booking-search__input" type="date" name="departure" value="2026-12-12"></label>
+  <label class="booking-search__field">Взрослые<select class="booking-search__input" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+  <label class="booking-search__field">Дети<select class="booking-search__input" name="children"><option selected>0</option><option>1</option><option>2</option></select></label>
+  <button class="booking-search__button" type="button">Проверить наличие</button>
+  <p class="booking-search__note">Демонстрационная форма: поиск пока не выполняется.</p>
+</form>
+
+</div>
+<section class="room-catalog" aria-labelledby="catalog-title">
+  <div class="room-catalog__header">
+    <h2 class="room-catalog__title" id="catalog-title">Наши номера</h2>
+    <nav class="room-catalog__views" aria-label="Вид каталога"><a href="room-grid.html">Плитка</a><a href="room-list.html">Список</a></nav>
+  </div>
+  <div class="room-catalog__grid room-catalog__grid--list">
+
+<article class="room-card room-card--list">
+  <img class="room-card__image" src="assets/images/room-1.jpg" alt="Интерьер Single Room" width="370" height="250">
+  <div class="room-card__body">
+    <p class="room-card__category">HOTEL ATR · КОЛЛЕКЦИЯ НОМЕРОВ</p>
+    <h3 class="room-card__title">Single Room</h3>
+    <p class="room-card__description">Один гость · 24 м² · Wi-Fi · Завтрак</p>
+    <div class="room-card__bottom">
+      <p class="room-card__price">120 $ / ночь</p>
+      <a class="room-card__link" href="room-details.html">Подробнее →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="room-card room-card--list">
+  <img class="room-card__image" src="assets/images/room-2.jpg" alt="Интерьер Deluxe Suite" width="370" height="250">
+  <div class="room-card__body">
+    <p class="room-card__category">HOTEL ATR · КОЛЛЕКЦИЯ НОМЕРОВ</p>
+    <h3 class="room-card__title">Deluxe Suite</h3>
+    <p class="room-card__description">Два гостя · 35 м² · Wi-Fi · Завтрак</p>
+    <div class="room-card__bottom">
+      <p class="room-card__price">150 $ / ночь</p>
+      <a class="room-card__link" href="room-details.html">Подробнее →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="room-card room-card--list">
+  <img class="room-card__image" src="assets/images/room-3.jpg" alt="Интерьер Royal Suite" width="370" height="250">
+  <div class="room-card__body">
+    <p class="room-card__category">HOTEL ATR · КОЛЛЕКЦИЯ НОМЕРОВ</p>
+    <h3 class="room-card__title">Royal Suite</h3>
+    <p class="room-card__description">Два гостя · 35 м² · Wi-Fi · Завтрак</p>
+    <div class="room-card__bottom">
+      <p class="room-card__price">220 $ / ночь</p>
+      <a class="room-card__link" href="room-details.html">Подробнее →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="room-card room-card--list">
+  <img class="room-card__image" src="assets/images/room-4.jpg" alt="Интерьер Double Room" width="370" height="250">
+  <div class="room-card__body">
+    <p class="room-card__category">HOTEL ATR · КОЛЛЕКЦИЯ НОМЕРОВ</p>
+    <h3 class="room-card__title">Double Room</h3>
+    <p class="room-card__description">Два гостя · 35 м² · Wi-Fi · Завтрак</p>
+    <div class="room-card__bottom">
+      <p class="room-card__price">140 $ / ночь</p>
+      <a class="room-card__link" href="room-details.html">Подробнее →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="room-card room-card--list">
+  <img class="room-card__image" src="assets/images/room-5.jpg" alt="Интерьер Family Suite" width="370" height="250">
+  <div class="room-card__body">
+    <p class="room-card__category">HOTEL ATR · КОЛЛЕКЦИЯ НОМЕРОВ</p>
+    <h3 class="room-card__title">Family Suite</h3>
+    <p class="room-card__description">Два гостя · 35 м² · Wi-Fi · Завтрак</p>
+    <div class="room-card__bottom">
+      <p class="room-card__price">190 $ / ночь</p>
+      <a class="room-card__link" href="room-details.html">Подробнее →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="room-card room-card--list">
+  <img class="room-card__image" src="assets/images/room-6.jpg" alt="Интерьер Garden Room" width="370" height="250">
+  <div class="room-card__body">
+    <p class="room-card__category">HOTEL ATR · КОЛЛЕКЦИЯ НОМЕРОВ</p>
+    <h3 class="room-card__title">Garden Room</h3>
+    <p class="room-card__description">Два гостя · 35 м² · Wi-Fi · Завтрак</p>
+    <div class="room-card__bottom">
+      <p class="room-card__price">170 $ / ночь</p>
+      <a class="room-card__link" href="room-details.html">Подробнее →</a>
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+
+  </main>
+
+<footer class="footer">
+  <div class="footer__identity">
+    <p class="footer__brand">HOTEL ATR</p>
+    <p class="footer__text">Тихое место для отдыха и новых впечатлений.</p>
+  </div>
+  <nav class="footer__navigation" aria-label="Навигация в подвале">
+    <a class="footer__link" href="room-grid.html">Выбрать номер</a>
+    <a class="footer__link" href="contact.html">Контакты</a>
+  </nav>
+  <p class="footer__note">Учебный макет · данные демонстрационные</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

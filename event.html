@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel ATR — статический учебный макет для курса Angular.">
+  <title>События в Hotel ATR — Hotel ATR</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components/header.css">
+  <link rel="stylesheet" href="styles/components/footer.css">
+  <link rel="stylesheet" href="styles/components/events.css">
+</head>
+<body>
+
+<div class="layout">
+
+<header class="header">
+  <a class="header__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span class="header__accent">ATR</span></a>
+  <nav class="header__navigation" aria-label="Основная навигация">
+    <a class="header__link" href="index.html">Главная</a>
+    <a class="header__link" href="room-grid.html">Номера</a>
+    <a class="header__link" href="location.html">Рядом</a>
+    <a class="header__link" href="event.html">События</a>
+    <a class="header__link" href="team.html">Команда</a>
+    <a class="header__link" href="contact.html">Контакты</a>
+  </nav>
+  <a class="header__contact" href="contact.html">Связаться с нами</a>
+</header>
+
+  <main class="layout__main" id="main">
+    <h1 class="layout__heading">События в Hotel ATR</h1>
+
+<section class="events" aria-labelledby="events-title">
+  <h2 class="events__title" id="events-title">Ближайшие события</h2>
+  <label class="events__filter">Категория<select class="events__select" name="category"><option>Все события</option><option>Конференции</option><option>Музыка</option><option>Праздники</option></select><span class="events__note">Статический фильтр, список пока не меняется.</span></label>
+  <div class="events__grid">
+    <article class="events__card">
+      <img class="events__image" src="assets/images/events-1.jpg" alt="Конференция" width="370" height="270">
+      <div class="events__body"><h3 class="events__name">Конференция</h3><p class="events__meta">12 декабря · 10:00</p><p class="events__text">Встреча профессионалов в конференц-зале отеля.</p></div>
+    </article>
+    <article class="events__card">
+      <img class="events__image" src="assets/images/events-2.jpg" alt="Музыкальный вечер" width="370" height="270">
+      <div class="events__body"><h3 class="events__name">Музыкальный вечер</h3><p class="events__meta">18 декабря · 19:00</p><p class="events__text">Живая музыка в тёплой атмосфере.</p></div>
+    </article>
+    <article class="events__card">
+      <img class="events__image" src="assets/images/events-3.jpg" alt="Праздничный ужин" width="370" height="270">
+      <div class="events__body"><h3 class="events__name">Праздничный ужин</h3><p class="events__meta">24 декабря · 18:00</p><p class="events__text">Вечер для семьи и друзей.</p></div>
+    </article>
+  </div>
+</section>
+
+  </main>
+
+<footer class="footer">
+  <div class="footer__identity">
+    <p class="footer__brand">HOTEL ATR</p>
+    <p class="footer__text">Тихое место для отдыха и новых впечатлений.</p>
+  </div>
+  <nav class="footer__navigation" aria-label="Навигация в подвале">
+    <a class="footer__link" href="room-grid.html">Выбрать номер</a>
+    <a class="footer__link" href="contact.html">Контакты</a>
+  </nav>
+  <p class="footer__note">Учебный макет · данные демонстрационные</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

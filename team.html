@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel ATR — статический учебный макет для курса Angular.">
+  <title>Наша команда — Hotel ATR</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components/header.css">
+  <link rel="stylesheet" href="styles/components/footer.css">
+  <link rel="stylesheet" href="styles/components/team.css">
+</head>
+<body>
+
+<div class="layout">
+
+<header class="header">
+  <a class="header__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span class="header__accent">ATR</span></a>
+  <nav class="header__navigation" aria-label="Основная навигация">
+    <a class="header__link" href="index.html">Главная</a>
+    <a class="header__link" href="room-grid.html">Номера</a>
+    <a class="header__link" href="location.html">Рядом</a>
+    <a class="header__link" href="event.html">События</a>
+    <a class="header__link" href="team.html">Команда</a>
+    <a class="header__link" href="contact.html">Контакты</a>
+  </nav>
+  <a class="header__contact" href="contact.html">Связаться с нами</a>
+</header>
+
+  <main class="layout__main" id="main">
+    <h1 class="layout__heading">Наша команда</h1>
+
+<section class="team" aria-labelledby="team-title">
+  <h2 class="team__title" id="team-title">Люди, которые заботятся о вас</h2>
+
+  <div class="team__grid">
+    <article class="team__card">
+      <img class="team__image" src="assets/images/team-1.jpg" alt="Kathy Luis" width="370" height="270">
+      <div class="team__body"><h3 class="team__name">Kathy Luis</h3><p class="team__meta">Управляющая</p><p class="team__text">Помогает гостям чувствовать себя как дома.</p></div>
+    </article>
+    <article class="team__card">
+      <img class="team__image" src="assets/images/team-2.jpg" alt="Them Jonse" width="370" height="270">
+      <div class="team__body"><h3 class="team__name">Them Jonse</h3><p class="team__meta">Служба приёма</p><p class="team__text">Поможет выбрать номер и спланировать заезд.</p></div>
+    </article>
+    <article class="team__card">
+      <img class="team__image" src="assets/images/team-3.jpg" alt="Marry Gomej" width="370" height="270">
+      <div class="team__body"><h3 class="team__name">Marry Gomej</h3><p class="team__meta">Гостевой сервис</p><p class="team__text">Подскажет идеи для отдыха и прогулок.</p></div>
+    </article>
+  </div>
+</section>
+
+  </main>
+
+<footer class="footer">
+  <div class="footer__identity">
+    <p class="footer__brand">HOTEL ATR</p>
+    <p class="footer__text">Тихое место для отдыха и новых впечатлений.</p>
+  </div>
+  <nav class="footer__navigation" aria-label="Навигация в подвале">
+    <a class="footer__link" href="room-grid.html">Выбрать номер</a>
+    <a class="footer__link" href="contact.html">Контакты</a>
+  </nav>
+  <p class="footer__note">Учебный макет · данные демонстрационные</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+:host { display: block; min-width: 0; }
+.contact__info { min-width: 0; }
+
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.contact__title { margin-bottom: 18px; font-family: Georgia, serif; font-size: 32px; font-weight: 400; }
+.contact__text { color: var(--color-muted); }
+.contact__address { margin: 22px 0; font-style: normal; }
+.contact__map { width: 100%; height: auto; border: 1px solid var(--color-line); }
+.contact__form { display: grid; align-content: start; gap: 18px; padding: 28px; background: var(--color-paper); border: 1px solid var(--color-line); }
+.contact__field { display: grid; gap: 6px; font-size: 14px; }
+.contact__input { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-ink); }
+.contact__input--message { resize: vertical; }
+.contact__button { border: 0; padding: 12px 20px; background: var(--color-accent); color: white; }
+.contact__note { margin-top: 10px; color: var(--color-muted); font-size: 12px; }
+@media (max-width: 750px) { .contact { grid-template-columns: 1fr; gap: 24px; } }
+

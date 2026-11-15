@@ -1,0 +1,9 @@
+:host { display: block; min-width: 0; }
+.gallery__item { min-width: 0; }
+
+.gallery__title { margin-bottom: 24px; font-family: Georgia, serif; font-size: 32px; font-weight: 400; }
+.gallery__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gallery__image { width: 100%; height: 230px; object-fit: cover; }
+.gallery__caption { padding-top: 12px; font-size: 14px; color: var(--color-muted); }
+@media (max-width: 600px) { .gallery__grid { grid-template-columns: 1fr; } }
+

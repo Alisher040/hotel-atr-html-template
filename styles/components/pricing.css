@@ -1,0 +1,11 @@
+:host { display: block; min-width: 0; }
+
+.pricing__title { margin-bottom: 24px; font-family: Georgia, serif; font-size: 32px; font-weight: 400; }
+.pricing__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.pricing__card { padding: 28px; border: 1px solid var(--color-line); background: var(--color-paper); }
+.pricing__name { font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
+.pricing__price { margin: 16px 0; color: var(--color-accent); font-size: 24px; }
+.pricing__text { min-height: 52px; color: var(--color-muted); }
+.pricing__link { display: inline-block; margin-top: 20px; color: var(--color-accent); }
+@media (max-width: 700px) { .pricing__grid { grid-template-columns: 1fr; } }
+

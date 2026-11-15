@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel ATR — статический учебный макет для курса Angular.">
+  <title>Рядом с отелем — Hotel ATR</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components/header.css">
+  <link rel="stylesheet" href="styles/components/footer.css">
+  <link rel="stylesheet" href="styles/components/places.css">
+</head>
+<body>
+
+<div class="layout">
+
+<header class="header">
+  <a class="header__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span class="header__accent">ATR</span></a>
+  <nav class="header__navigation" aria-label="Основная навигация">
+    <a class="header__link" href="index.html">Главная</a>
+    <a class="header__link" href="room-grid.html">Номера</a>
+    <a class="header__link" href="location.html">Рядом</a>
+    <a class="header__link" href="event.html">События</a>
+    <a class="header__link" href="team.html">Команда</a>
+    <a class="header__link" href="contact.html">Контакты</a>
+  </nav>
+  <a class="header__contact" href="contact.html">Связаться с нами</a>
+</header>
+
+  <main class="layout__main" id="main">
+    <h1 class="layout__heading">Рядом с отелем</h1>
+
+<section class="places" aria-labelledby="places-title">
+  <h2 class="places__title" id="places-title">Откройте город</h2>
+
+  <div class="places__grid">
+    <article class="places__card">
+      <img class="places__image" src="assets/images/places-1.jpg" alt="Прогулка по городу" width="370" height="270">
+      <div class="places__body"><h3 class="places__name">Прогулка по городу</h3><p class="places__meta">Пеший маршрут</p><p class="places__text">Спокойная прогулка и знакомство с местными достопримечательностями.</p></div>
+    </article>
+    <article class="places__card">
+      <img class="places__image" src="assets/images/places-2.jpg" alt="Поездка в Париж" width="370" height="270">
+      <div class="places__body"><h3 class="places__name">Поездка в Париж</h3><p class="places__meta">Однодневная экскурсия</p><p class="places__text">Идея для путешествия из исходного макета.</p></div>
+    </article>
+    <article class="places__card">
+      <img class="places__image" src="assets/images/places-3.jpg" alt="London Eye" width="370" height="270">
+      <div class="places__body"><h3 class="places__name">London Eye</h3><p class="places__meta">Обзор города</p><p class="places__text">Демонстрационная карточка экскурсии; уточняйте маршрут у администратора.</p></div>
+    </article>
+  </div>
+</section>
+
+  </main>
+
+<footer class="footer">
+  <div class="footer__identity">
+    <p class="footer__brand">HOTEL ATR</p>
+    <p class="footer__text">Тихое место для отдыха и новых впечатлений.</p>
+  </div>
+  <nav class="footer__navigation" aria-label="Навигация в подвале">
+    <a class="footer__link" href="room-grid.html">Выбрать номер</a>
+    <a class="footer__link" href="contact.html">Контакты</a>
+  </nav>
+  <p class="footer__note">Учебный макет · данные демонстрационные</p>
+</footer>
+
+</div>
+
+</body>
+</html>
+

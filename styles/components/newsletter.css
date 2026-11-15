@@ -1,0 +1,13 @@
+:host { display: block; min-width: 0; }
+.newsletter__intro { min-width: 0; }
+
+.newsletter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding: 32px; background: #eee6dc; }
+.newsletter__title { font-family: Georgia, serif; font-size: 30px; font-weight: 400; }
+.newsletter__text, .newsletter__note { color: var(--color-muted); font-size: 13px; }
+.newsletter__form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; max-width: 100%; }
+.newsletter__label { display: grid; gap: 5px; font-size: 13px; }
+.newsletter__input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--color-line); }
+.newsletter__button { padding: 11px 18px; border: 0; color: white; background: var(--color-accent); }
+.newsletter__note { grid-column: 1 / -1; font-size: 12px; }
+@media (max-width: 500px) { .newsletter { padding: 20px; } .newsletter__form { grid-template-columns: 1fr; } }
+

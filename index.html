@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles/components/gallery.css">
   <link rel="stylesheet" href="styles/components/pricing.css">
   <link rel="stylesheet" href="styles/components/newsletter.css">
+  <link rel="stylesheet" href="styles/components/toast.css">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
 <header class="header">
   <a class="header__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span class="header__accent">ATR</span></a>
   <nav class="header__navigation" aria-label="Основная навигация">
-    <a class="header__link" href="index.html">Главная</a>
+    <a class="header__link " href="index.html">Главная</a>
     <a class="header__link" href="room-grid.html">Номера</a>
     <a class="header__link" href="location.html">Рядом</a>
     <a class="header__link" href="event.html">События</a>
@@ -38,30 +39,30 @@
 
   <main class="layout__main" id="main">
 
-<div class="layout__section">
+    <div class="layout__section">
+          <section class="hero" aria-labelledby="hero-title">
+            <img class="hero__image" src="assets/images/hero.jpg" alt="Территория отеля ATR с бассейном и пальмами" width="1920" height="1000">
+            <div class="hero__content">
+              <p class="hero__eyebrow">ДОБРО ПОЖАЛОВАТЬ В HOTEL ATR</p>
+              <h1 class="hero__title" id="hero-title">Ваше время.<br>Ваше место отдыха.</h1>
+              <p class="hero__text">Уютные номера, внимательное обслуживание и всё необходимое для спокойного путешествия.</p>
+              <a class="hero__link" href="room-grid.html">Посмотреть номера →</a>
+            </div>
+          </section>
 
-<section class="hero" aria-labelledby="hero-title">
-  <img class="hero__image" src="assets/images/hero.jpg" alt="Территория отеля ATR с бассейном и пальмами" width="1920" height="1000">
-  <div class="hero__content">
-    <p class="hero__eyebrow">ДОБРО ПОЖАЛОВАТЬ В HOTEL ATR</p>
-    <h1 class="hero__title" id="hero-title">Ваше время.<br>Ваше место отдыха.</h1>
-    <p class="hero__text">Уютные номера, внимательное обслуживание и всё необходимое для спокойного путешествия.</p>
-    <a class="hero__link" href="room-grid.html">Посмотреть номера →</a>
-  </div>
-</section>
+    </div>
+    <div class="layout__section">
 
-</div><div class="layout__section">
+    <form class="booking-search" aria-label="Поиск свободных номеров">
+      <label class="booking-search__field">Заезд<input class="booking-search__input" type="date" name="arrival" value="2026-12-10"></label>
+      <label class="booking-search__field">Выезд<input class="booking-search__input" type="date" name="departure" value="2026-12-12"></label>
+      <label class="booking-search__field">Взрослые<select class="booking-search__input" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label class="booking-search__field">Дети<select class="booking-search__input" name="children"><option selected>0</option><option>1</option><option>2</option></select></label>
+      <button class="booking-search__button" type="button">Проверить наличие</button>
+      <p class="booking-search__note">Демонстрационная форма: поиск пока не выполняется.</p>
+    </form>
 
-<form class="booking-search" aria-label="Поиск свободных номеров">
-  <label class="booking-search__field">Заезд<input class="booking-search__input" type="date" name="arrival" value="2026-12-10"></label>
-  <label class="booking-search__field">Выезд<input class="booking-search__input" type="date" name="departure" value="2026-12-12"></label>
-  <label class="booking-search__field">Взрослые<select class="booking-search__input" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-  <label class="booking-search__field">Дети<select class="booking-search__input" name="children"><option selected>0</option><option>1</option><option>2</option></select></label>
-  <button class="booking-search__button" type="button">Проверить наличие</button>
-  <p class="booking-search__note">Демонстрационная форма: поиск пока не выполняется.</p>
-</form>
-
-</div><div class="layout__section">
+    </div><div class="layout__section">
 
 <section class="about" aria-labelledby="about-title">
   <p class="about__eyebrow">О НАШЕМ ОТЕЛЕ</p>
@@ -184,6 +185,37 @@
 </footer>
 
 </div>
+
+<!-- НАЧАЛО КОМПОНЕНТА: TOAST
+Angular: ToastComponent + ToastService. CSS: styles/components/toast.css.
+В макете popover показывает пример без JavaScript и без запроса к серверу.
+В Angular убрать popovertarget и демо-блок, показывать успех только после
+успешного POST/PATCH, ошибку — при неудаче; разместить компонент в Layout один раз.
+-->
+<details class="toast-demo">
+  <summary>Уведомления · предпросмотр для урока</summary>
+  <div class="toast-demo__actions">
+    <button class="toast-demo__button" type="button" popovertarget="toast-booked">Бронирование создано</button>
+    <button class="toast-demo__button" type="button" popovertarget="toast-error">Не удалось выполнить действие</button>
+  </div>
+</details>
+<section class="toast" id="toast-booked" popover="auto" aria-labelledby="toast-booked-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-booked-title">Бронирование создано</h2>
+    <button class="toast__close" type="button" popovertarget="toast-booked" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="status">Заявка на бронирование принята. Ожидайте подтверждения администратора.</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<section class="toast toast--error" id="toast-error" popover="auto" aria-labelledby="toast-error-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-error-title">Не удалось выполнить действие</h2>
+    <button class="toast__close" type="button" popovertarget="toast-error" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="alert">Изменения не сохранены. Попробуйте ещё раз.</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<!-- КОНЕЦ КОМПОНЕНТА: TOAST -->
 
 </body>
 </html>

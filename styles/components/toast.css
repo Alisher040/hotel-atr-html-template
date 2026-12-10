@@ -1,0 +1,35 @@
+/* ToastComponent: подключить один раз в общей оболочке Angular. */
+.toast {
+  position: fixed;
+  inset: auto 24px 24px auto;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid #315f3c;
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 12px 40px rgb(39 37 32 / 18%);
+  font: 14px/1.6 Arial, sans-serif;
+}
+.toast::backdrop { background: transparent; pointer-events: none; }
+.toast--cancelled { border-left-color: #8d5b3e; }
+.toast--error { border-left-color: #92483c; }
+.toast__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.toast__title { margin: 0; font-size: 17px; font-weight: bold; }
+.toast__message { margin: 8px 0 0; color: var(--color-muted); }
+.toast__note { margin: 12px 0 0; font-size: 12px; color: var(--color-muted); }
+.toast__close { flex-shrink: 0; min-width: 44px; min-height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 4px; background: transparent; color: var(--color-ink); font: 24px/1 Arial, sans-serif; cursor: pointer; }
+.toast__close:hover { background: var(--color-background); }
+.toast-demo { max-width: 1180px; margin: 24px auto; padding: 0 24px; color: var(--color-muted); font: 13px/1.6 Arial, sans-serif; }
+.toast-demo summary { cursor: pointer; text-underline-offset: 4px; text-decoration: underline; }
+.toast-demo__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.toast-demo__button { padding: 10px 14px; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-paper); color: var(--color-ink); cursor: pointer; font: inherit; }
+.toast-demo__button:hover { border-color: var(--color-accent); }
+@media (max-width: 600px) {
+  .toast { inset: auto 16px 16px auto; }
+}
+

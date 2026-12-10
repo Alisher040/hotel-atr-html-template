@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles/components/header.css">
   <link rel="stylesheet" href="styles/components/footer.css">
   <link rel="stylesheet" href="styles/components/events.css">
+  <link rel="stylesheet" href="styles/components/toast.css">
 </head>
 <body>
 
@@ -65,6 +66,37 @@
 </footer>
 
 </div>
+
+<!-- НАЧАЛО КОМПОНЕНТА: TOAST
+Angular: ToastComponent + ToastService. CSS: styles/components/toast.css.
+В макете popover показывает пример без JavaScript и без запроса к серверу.
+В Angular убрать popovertarget и демо-блок, показывать успех только после
+успешного POST/PATCH, ошибку — при неудаче; разместить компонент в Layout один раз.
+-->
+<details class="toast-demo">
+  <summary>Уведомления · предпросмотр для урока</summary>
+  <div class="toast-demo__actions">
+    <button class="toast-demo__button" type="button" popovertarget="toast-booked">Бронирование создано</button>
+    <button class="toast-demo__button" type="button" popovertarget="toast-error">Не удалось выполнить действие</button>
+  </div>
+</details>
+<section class="toast" id="toast-booked" popover="auto" aria-labelledby="toast-booked-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-booked-title">Бронирование создано</h2>
+    <button class="toast__close" type="button" popovertarget="toast-booked" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="status">Заявка на бронирование принята. Ожидайте подтверждения администратора.</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<section class="toast toast--error" id="toast-error" popover="auto" aria-labelledby="toast-error-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-error-title">Не удалось выполнить действие</h2>
+    <button class="toast__close" type="button" popovertarget="toast-error" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="alert">Изменения не сохранены. Попробуйте ещё раз.</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<!-- КОНЕЦ КОМПОНЕНТА: TOAST -->
 
 </body>
 </html>

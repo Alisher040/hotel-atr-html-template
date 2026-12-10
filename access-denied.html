@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel ATR — учебный HTML/CSS-макет для урока Auth Guard и HTTP Interceptor.">
+  <title>Доступ запрещён — Hotel ATR</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/components/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <!-- НАЧАЛО КОМПОНЕНТА: ADMIN HEADER
+  Angular: AdminHeaderComponent. CSS: styles/components/admin.css (admin-shell).
+  При переносе заменить href на routerLink. Старый Header менять не требуется. -->
+  <header class="admin-shell__header">
+    <a class="admin-shell__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span>ATR</span></a>
+    <nav class="admin-shell__links" aria-label="Навигация административного раздела">
+      <a href="index.html">Вернуться на сайт</a>
+    </nav>
+  </header>
+  <!-- КОНЕЦ КОМПОНЕНТА: ADMIN HEADER -->
+  <main class="admin-main">
+    <!-- НАЧАЛО КОМПОНЕНТА: ACCESS DENIED
+    Angular: AccessDeniedPage. CSS: styles/components/admin.css (access и admin-*).
+    Урок: Guard направляет сюда вошедшего пользователя без роли admin.
+    HTTP 403 от API также можно обработать переходом на эту страницу. -->
+    <section class="access" aria-labelledby="denied-title">
+      <p class="access__code" aria-label="Ошибка 403">403</p>
+      <p class="admin-eyebrow">Доступ ограничен</p>
+      <h1 class="admin-title" id="denied-title">Только для администраторов</h1>
+      <p class="admin-muted">У вашей учётной записи нет прав для просмотра этой страницы. Войдите с учётной записью администратора или вернитесь на сайт.</p>
+      <div class="access__actions">
+        <a class="admin-button" href="login.html">К странице входа</a>
+        <a class="admin-button admin-button--secondary" href="index.html">На главную</a>
+      </div>
+      <p class="admin-note">Учебный экран отказа в доступе. В HTML-макете проверка прав отсутствует.</p>
+    </section>
+    <!-- КОНЕЦ КОМПОНЕНТА: ACCESS DENIED -->
+  </main>
+</div>
+</body>
+</html>
+

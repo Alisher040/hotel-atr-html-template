@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel ATR — учебный HTML/CSS-макет для урока Auth Guard и HTTP Interceptor.">
+  <title>Панель администратора — Hotel ATR</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/components/admin.css">
+  <link rel="stylesheet" href="styles/components/toast.css">
+</head>
+<body>
+<div class="admin-shell">
+  <!-- НАЧАЛО КОМПОНЕНТА: ADMIN HEADER
+  Angular: AdminHeaderComponent. CSS: styles/components/admin.css (admin-shell).
+  При переносе заменить href на routerLink. Старый Header менять не требуется. -->
+  <header class="admin-shell__header">
+    <a class="admin-shell__brand" href="index.html" aria-label="Hotel ATR — главная">HOTEL <span>ATR</span></a>
+    <nav class="admin-shell__links" aria-label="Навигация административного раздела">
+      <span class="admin-status">Администратор · демо</span>
+      <a href="index.html">На сайт</a>
+      <!-- Angular: AuthService.logout(), очистка сессии и переход на /login. -->
+      <button class="admin-button admin-button--secondary" type="button" aria-describedby="admin-note">Выйти</button>
+    </nav>
+  </header>
+  <!-- КОНЕЦ КОМПОНЕНТА: ADMIN HEADER -->
+  <main class="admin-main">
+    <!-- НАЧАЛО КОМПОНЕНТА: ADMIN DASHBOARD
+    Angular: AdminPage. CSS: styles/components/admin.css (admin-*).
+    Урок: маршрут /admin закрыть Auth Guard с проверкой role === 'admin'.
+    Данные получить через HttpClient: GET /api/admin/bookings.
+    HTTP Interceptor добавляет Authorization только к запросам своего API.
+    При переносе убрать статические строки и вывести данные ответа.
+    Состояния загрузки, пустого списка и ошибки реализуются на уроке. -->
+    <section aria-labelledby="admin-title">
+      <div class="admin-intro">
+        <div>
+          <p class="admin-eyebrow">Рабочий кабинет</p>
+          <h1 class="admin-title" id="admin-title">Панель администратора</h1>
+          <p class="admin-muted">Обзор бронирований Hotel ATR</p>
+        </div>
+        <!-- Angular: повторная загрузка списка через HttpClient. -->
+        <button class="admin-button admin-button--secondary" type="button" aria-describedby="admin-note">Обновить данные</button>
+      </div>
+      <div class="admin-stats">
+        <article class="admin-stat">
+          <h2 class="admin-muted" style="font-size:16px;font-weight:normal">Всего бронирований</h2>
+          <span class="admin-stat__value">4</span>
+          <p class="admin-stat__note">В демонстрационном списке</p>
+        </article>
+        <article class="admin-stat">
+          <h2 class="admin-muted" style="font-size:16px;font-weight:normal">Подтверждено</h2>
+          <span class="admin-stat__value">2</span>
+          <p class="admin-stat__note">Гости готовятся к приезду</p>
+        </article>
+        <article class="admin-stat">
+          <h2 class="admin-muted" style="font-size:16px;font-weight:normal">Ожидают подтверждения</h2>
+          <span class="admin-stat__value">1</span>
+          <p class="admin-stat__note">Требует внимания</p>
+        </article>
+      </div>
+      <section class="admin-panel" aria-labelledby="bookings-title">
+        <div class="admin-panel__heading">
+          <h2 class="admin-panel__title" id="bookings-title">Последние бронирования</h2>
+          <span class="admin-muted">4 записи</span>
+        </div>
+        <div class="admin-table-wrap" role="region" aria-label="Таблица бронирований с горизонтальной прокруткой" tabindex="0">
+          <table class="admin-table">
+            <caption>Демонстрационные данные · декабрь 2026</caption>
+            <thead><tr><th scope="col">Бронь</th><th scope="col">Гость</th><th scope="col">Номер</th><th scope="col">Заезд / выезд</th><th scope="col">Статус</th><th scope="col">Действие</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ATR-1042</th><td>Анна Смирнова</td><td>Стандарт · 201</td><td>12.12 — 15.12.2026</td><td><span class="admin-status">Подтверждено</span></td><td><div class="admin-actions"><button class="admin-button admin-button--danger" type="button" popovertarget="toast-cancelled" aria-label="Отменить бронирование ATR-1042" aria-describedby="admin-note">Отменить</button></div></td></tr>
+              <!-- Angular: подтверждение доступно для pending, отмена — для pending и confirmed.
+              На время запроса блокировать все действия строки.
+              Статус и счётчики менять после успеха API; при ошибке сохранить прежний статус. -->
+              <tr><th scope="row">ATR-1043</th><td>Данияр Алиев</td><td>Люкс · 305</td><td>14.12 — 18.12.2026</td><td><span class="admin-status admin-status--pending">Ожидает</span></td><td><div class="admin-actions"><button class="admin-button" type="button" popovertarget="toast-confirmed" aria-label="Подтвердить бронирование ATR-1043" aria-describedby="admin-note">Подтвердить</button><button class="admin-button admin-button--danger" type="button" popovertarget="toast-cancelled" aria-label="Отменить бронирование ATR-1043" aria-describedby="admin-note">Отменить</button></div></td></tr>
+              <tr><th scope="row">ATR-1044</th><td>Мария Иванова</td><td>Семейный · 210</td><td>16.12 — 20.12.2026</td><td><span class="admin-status">Подтверждено</span></td><td><div class="admin-actions"><button class="admin-button admin-button--danger" type="button" popovertarget="toast-cancelled" aria-label="Отменить бронирование ATR-1044" aria-describedby="admin-note">Отменить</button></div></td></tr>
+              <tr><th scope="row">ATR-1045</th><td>Алексей Петров</td><td>Стандарт · 204</td><td>18.12 — 21.12.2026</td><td><span class="admin-status admin-status--cancelled">Отменено</span></td><td class="admin-muted">Не требует подтверждения</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="admin-note" id="admin-note">Статический учебный макет: данные вымышленные, подтверждение и отмена бронирования, обновление и выход пока не работают. Проверка роли и обработка действий будут добавлены в Angular на уроке.</p>
+    </section>
+    <!-- КОНЕЦ КОМПОНЕНТА: ADMIN DASHBOARD -->
+  </main>
+</div>
+<!-- НАЧАЛО КОМПОНЕНТА: TOAST
+Angular: ToastComponent + ToastService. CSS: styles/components/toast.css.
+В макете popover показывает пример без JavaScript и без запроса к серверу.
+В Angular убрать popovertarget и демо-блок, показывать успех только после
+успешного POST/PATCH, ошибку — при неудаче; разместить компонент в Layout один раз.
+-->
+<details class="toast-demo">
+  <summary>Уведомления · предпросмотр для урока</summary>
+  <div class="toast-demo__actions">
+    <button class="toast-demo__button" type="button" popovertarget="toast-booked">Бронирование создано</button>
+    <button class="toast-demo__button" type="button" popovertarget="toast-confirmed">Бронирование подтверждено</button>
+    <button class="toast-demo__button" type="button" popovertarget="toast-cancelled">Бронирование отменено</button>
+    <button class="toast-demo__button" type="button" popovertarget="toast-error">Не удалось выполнить действие</button>
+  </div>
+</details>
+<section class="toast" id="toast-booked" popover="auto" aria-labelledby="toast-booked-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-booked-title">Бронирование создано</h2>
+    <button class="toast__close" type="button" popovertarget="toast-booked" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="status">Заявка на бронирование принята. Ожидайте подтверждения администратора.</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<section class="toast" id="toast-confirmed" popover="auto" aria-labelledby="toast-confirmed-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-confirmed-title">Бронирование подтверждено</h2>
+    <button class="toast__close" type="button" popovertarget="toast-confirmed" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="status">Статус бронирования изменён на «Подтверждено».</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<section class="toast toast--cancelled" id="toast-cancelled" popover="auto" aria-labelledby="toast-cancelled-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-cancelled-title">Бронирование отменено</h2>
+    <button class="toast__close" type="button" popovertarget="toast-cancelled" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="status">Статус бронирования изменён на «Отменено».</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<section class="toast toast--error" id="toast-error" popover="auto" aria-labelledby="toast-error-title">
+  <div class="toast__header">
+    <h2 class="toast__title" id="toast-error-title">Не удалось выполнить действие</h2>
+    <button class="toast__close" type="button" popovertarget="toast-error" popovertargetaction="hide" aria-label="Закрыть уведомление">×</button>
+  </div>
+  <p class="toast__message" role="alert">Изменения не сохранены. Попробуйте ещё раз.</p>
+  <p class="toast__note">Демонстрация для урока. Запрос на сервер не отправлен.</p>
+</section>
+<!-- КОНЕЦ КОМПОНЕНТА: TOAST -->
+
+</body>
+</html>
+
